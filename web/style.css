@@ -1,0 +1,213 @@
+:root {
+  --ink: #1c1915;
+  --muted: #5e584f;
+  --line: #ddd4c6;
+  --paper: #f6f1e8;
+  --card: #fffdf8;
+  --green: #16382c;
+  --green-2: #215744;
+  --red: #c5362b;
+  --blue: #1e4f86;
+  --gold: #8a6a32;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Source Han Sans SC", sans-serif;
+  line-height: 1.5;
+}
+
+.top {
+  background: var(--green);
+  color: #f6f1e8;
+}
+
+.top-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px 24px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  letter-spacing: 0.12em;
+  font-size: 12px;
+  color: #d7c7a2;
+}
+
+h1 {
+  margin: 0;
+  font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", serif;
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+button {
+  border: 1px solid #d7c7a2;
+  background: transparent;
+  color: #f6f1e8;
+  padding: 10px 16px;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover { background: var(--green-2); }
+button:disabled { opacity: 0.6; cursor: wait; }
+
+.notice {
+  max-width: 1180px;
+  margin: 16px auto 0;
+  padding: 0 24px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+main {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 18px 24px 40px;
+}
+
+.loading, .error {
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 28px;
+}
+
+.error { color: var(--red); }
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 18px 18px 8px;
+}
+
+.panel header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: baseline;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+}
+
+.panel h2 {
+  margin: 0;
+  font-size: 22px;
+  font-family: "Songti SC", "Noto Serif SC", serif;
+}
+
+.schedule { color: var(--muted); font-size: 13px; }
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.meta strong { color: var(--ink); font-weight: 600; }
+
+.label {
+  margin: 14px 0 8px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+}
+
+.balls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+.ball {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--red);
+  color: white;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  font-size: 14px;
+}
+
+.ball.blue { background: var(--blue); }
+.ball.sm { width: 28px; height: 28px; font-size: 12px; }
+
+.plus { color: var(--muted); font-size: 13px; }
+
+.plans { display: grid; gap: 8px; }
+.plan { border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+.plan-head, .line { display: flex; align-items: center; gap: 8px; }
+.plan-head { justify-content: space-between; margin-bottom: 4px; }
+.k { width: 16px; color: var(--muted); font-size: 12px; flex: none; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  margin-top: 6px;
+}
+
+th, td {
+  text-align: left;
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+th { color: var(--muted); font-weight: 500; font-size: 12px; }
+
+.cost { white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.bars { display: grid; gap: 6px; margin: 8px 0 16px; }
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 28px 1fr 36px;
+  gap: 8px;
+  align-items: center;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.track { height: 8px; background: #efe8dc; }
+.fill { height: 8px; background: var(--green-2); }
+
+.recent { width: 100%; font-size: 13px; }
+.recent td:first-child { white-space: nowrap; color: var(--muted); }
+
+footer {
+  max-width: 1180px;
+  margin: 0 auto 32px;
+  padding: 0 24px;
+  display: flex;
+  gap: 16px;
+  font-size: 13px;
+}
+
+footer a { color: var(--green-2); }
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: 1fr; }
+  h1 { font-size: 28px; }
+  .top-inner { flex-direction: column; align-items: flex-start; }
+}
